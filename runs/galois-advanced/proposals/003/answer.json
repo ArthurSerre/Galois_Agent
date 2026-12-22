@@ -1,0 +1,1 @@
+{"branch":"quartic","parent":"root","title":"独立检验非双二次四次式","summary":"前两例预解式因子次数相同，扩域分解区分了D4与C4。检验非双二次式能否用同一准则分类。","tool":"quartic_independent","arguments_json":"{\"coefficients\":[1,0,0,5,5]}","claim":"事件1、2表明，预解式因子次数均为[1,2]时，判别式二次扩域上的因子次数[4]与[2,2]分别对应这两例的D4与C4。待检验x**4+5*x+5。","evidence":[1,2],"next_step":"用specialize扫描参数族x**4-2*t*x**2+t在t=1至12的特化，审查不可约性候选。"}

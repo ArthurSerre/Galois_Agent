@@ -1,0 +1,23 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "journal.jsonl": "4a5e596c69b285410c6119064b53c128a06c58f2398f39af920998f42a4884b6",
+    "outcome.json": "aae5bae3ded9f78989fb89970371a0f3976469dfef078c507416b93874e7490a",
+    "proposals/001/answer.json": "5a100a8faebd269c630b86a650e2adbe0c182ce78ba99cc2867e714fb1c28a9e",
+    "proposals/001/lifecycle.json": "0efaa56f064f06ef0ac71cc4ddebff1d6864766c7d9975163c79843bfc65547e",
+    "proposals/001/metadata.json": "7f9cfb39b3dfe8fbbdf83dc11e7761f656e33df4d0cd53cbd0a41f925af974fe",
+    "proposals/001/request.json": "ea5e289c730d2990f0205c11dcd456439dfcb214253b85659cefd8ef3b30d113",
+    "proposals/001/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "proposals/002/answer.json": "6c2beadb254038f2fcbfe1869fdb94bff30cd1c3cfe2b0c3b5149456ac0a50a8",
+    "proposals/002/lifecycle.json": "8db88a0b48005c2c0ce5a31afe9629ee15281cc766c0bdf7c631faa86099eb3b",
+    "proposals/002/metadata.json": "35a9a3a643ac74894fe05d2461b917ec92ce8f1f754a3a7e17a814d93a7134ea",
+    "proposals/002/request.json": "c142a737358bb6ad9e144af64ea5054c920cca74c5f1727cf60619c2ed36778b",
+    "proposals/002/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "proposals/003/answer.json": "645832d5818facbb23b41c59196705706340ac0cb787062273ffa83c25955fe8",
+    "proposals/003/lifecycle.json": "54584b224ff61330f2158700847b1a5bc43fcb23fb3c9817a743c7e49d3557b1",
+    "proposals/003/metadata.json": "193bffba79feb93696c74f200d932225f78ba4e0bb2b4cfa447154d4110e3da5",
+    "proposals/003/request.json": "a0cfb0b60387cd54b48b5fb2c0e3d238fccc7db08fe71268363b6a3ede00b034",
+    "proposals/003/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "session.json": "7166894eaa644d0810f1c2bcddae7fcb041482a2fe520ab87dc2417a3cf7ed07"
+  }
+}

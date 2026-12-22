@@ -1,0 +1,1 @@
+{"branch":"disc","parent":"root","title":"检验非平方判别式判据","summary":"先计算题给 x**4-2 的不可约性、判别式、预解式与群，检验非平方判别式是否足以推出 S4。","tool":"quartic_certificate","arguments_json":"{\"coefficients\":[1,0,0,0,-2]}","claim":"待检验命题为不可约四次多项式的判别式非平方就必有群 S4。","evidence":[],"next_step":"计算 x**4-x-1 的同类证书，比较两例。"}

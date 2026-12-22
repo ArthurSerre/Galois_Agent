@@ -1,0 +1,9 @@
+{
+  "status": "synthesized",
+  "events": 1,
+  "branches": {
+    "root": "",
+    "conclusion": "root"
+  },
+  "meaning": "synthesized means a final narrative was produced, not that the input problem is proved"
+}

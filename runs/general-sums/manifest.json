@@ -1,0 +1,28 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "journal.jsonl": "4cef6f2be9a59cd71587ff985594fabf88511a67fa35cfe6751fb215b1652ee5",
+    "outcome.json": "c2eb0dd9c99d75018773621f53106250124944a1f0752269e61c339dd3f1b090",
+    "proposals/001/answer.json": "066ff3f067ec75f091d662e146d3d079be866816caf48a9a7c909bf3bd078dc2",
+    "proposals/001/lifecycle.json": "082255961274e46f169fa9bd32ce523211650bafa5f38e09d2480a8d5c09536b",
+    "proposals/001/metadata.json": "21dafdb267af17efb558cde03bc26a63832102d81941b6547fff75838b9b4e5e",
+    "proposals/001/request.json": "4497c88e16cb8c1dde00c23eaa67a7f78a9df7d9c6daaf25dcc7c1b97dd4b73c",
+    "proposals/001/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "proposals/002/answer.json": "9f899a9280ee0ff4c462ca8cefb04f5eb346bc0314b266f91cea3588b8d36335",
+    "proposals/002/lifecycle.json": "ff8fa8e4d9748ba8516c1492e1c6a6bbb916c127f8735cd4f5f4d3f152dd9f13",
+    "proposals/002/metadata.json": "823e670db526d602bc6284c624e68d3639133fb57d78792b0ba9c5d0a5213b05",
+    "proposals/002/request.json": "06261a3a64ede3dc920308b26e09b23a851316f1eb47e30d8aa61d426e111fd2",
+    "proposals/002/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "proposals/003/answer.json": "b7ced35b758e60616d3e9677de73e903e9138a9048a9464f959099cce0488722",
+    "proposals/003/lifecycle.json": "f058a3e9dcf9d589ea24319ec0f87f612b2ead5d96dd56d67983387aacb97c0b",
+    "proposals/003/metadata.json": "4c4cb4990bcaa2f78e0a98190ae0d2c80d3f7ae13465a19581a1e2f98006c2b5",
+    "proposals/003/request.json": "2b1598e59eb34949819b142513ba39fa5e269e479185524b5c00d28a93ae12ee",
+    "proposals/003/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "proposals/004/answer.json": "baa0473ecc6aad731d9c6b95fd6ca6b6fce09056ae6e4557cb77d5e33f4b1e17",
+    "proposals/004/lifecycle.json": "4c13ca4db9f2db2e70a1fb9d01a572a35c424052354fba94fe228c6140d4b1a7",
+    "proposals/004/metadata.json": "6e723435cdac9b2ba2313db8b7a7889fb00112c3d424d1dbefc6f297c4babee6",
+    "proposals/004/request.json": "79c6b2a33306c4600ac630b2c183bd90869e93018debc52707cab45e616c9126",
+    "proposals/004/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "session.json": "2df4a8449ff0b843f48c9f3d74aa41fa71ba1b0633544fca82c64cd82d7a70af"
+  }
+}

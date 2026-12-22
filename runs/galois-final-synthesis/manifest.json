@@ -1,0 +1,13 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "journal.jsonl": "6e04d75bedfe9dc74ccb6b99a236eae59b5fb5b3ffbfa0e2b047c3fb0ce923b4",
+    "outcome.json": "c89ecf7c39f12e456a72eb32817e33130bbfec08554be44ac6a1e6133892bc07",
+    "proposals/001/answer.json": "1b9da526d4725e95cd0b089edba75ee119b6aa3ee9d37f696aabc79c3ff2ca09",
+    "proposals/001/lifecycle.json": "c0f7f5c0a0fb5878d5ff26e8698f2d737afd4c99740f3119176fb5824853210d",
+    "proposals/001/metadata.json": "fe4fbb38724bf214a8d02960ff1464dfb0baf12de9c5d3d183c558f4d6d2268b",
+    "proposals/001/request.json": "7419be3b8541145b2b17905c959ce54e2a42317164d6b344fe55bedc0e9bde8b",
+    "proposals/001/schema.json": "ae3c3db4f2183510c0c186251fe9c1b68f1b9803ce72103604cad191cfed740c",
+    "session.json": "33955cd3ab1ebe1d474afc341ca741b48d302300bde16b1d66abeedec4bc6bf6"
+  }
+}

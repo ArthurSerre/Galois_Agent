@@ -1,0 +1,10 @@
+{
+  "problem": "期末研究：在 Q 上构造全部五类四次不可约多项式的传递 Galois 群 C4,V4,D4,A4,S4。V4 在工具返回中记作 V。本题为已知子问题的构造与计算复现，不声称解决一般 Galois 反问题。\n请至少运行9次工具，最多12轮内总结。先检查外部候选命题“不可约四次多项式判别式非平方就必为S4”：用 x**4-2 和 x**4-x-1 对照，解释反例。再检验 x**4-10*x**2+1 和 x**4-4*x**2+2，说明预解式只能把某些情况缩小为C4/D4，不能盲目唯一判断。\n请实际调用 quartic_search 寻找 A4：先搜索 a=[0,0],b=[-3,3],c=[-3,3],budget=49；若无见证，扩大到 a=[0,0],b=[-10,10],c=[-15,15],budget=651。搜索不到不能推断不存在。请核验搜索返回的见证，用实际预解式与判别式支撑A4判断。C4还可检验第五分圆多项式 [1,1,1,1,1]，用分圆域理论解释其群为C4。\n最后特化 x**4-t（含t=1,2,4,9,16）审查正整数参数范围，给出正素数p时分裂域群为D4的证明草稿（Eisenstein、实根域与i、次数8）。使用 identity 核验 (x**2-5)**2-24 与 x**4-10*x**2+1 相等，解释根为 ±sqrt(2)±sqrt(3) 得到V4。总结五个群的实现表、已有计算、一般证明依赖、群分类覆盖范围、失败与修正，区分程序证据与人工证明草稿。不要把输入提供的例子伪称自主发现；A4搜索是受约束的实际搜索。\n",
+  "mode": "live-codex",
+  "version": "0.1.0",
+  "started_utc": "2026-12-16T07:04:06.599710+00:00",
+  "max_steps": 12,
+  "tool_timeout_seconds": 60,
+  "source_digest": "08667a227551bfafa323e6f1ff8ca747a82a1ebe28ba41958085486b75d6563d",
+  "disclosure": "Public action summaries and tool observations; no private chain of thought. Natural-language proofs are drafts."
+}

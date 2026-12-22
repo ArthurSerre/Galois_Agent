@@ -1,0 +1,4 @@
+* text=auto
+*.pdf binary
+*.png binary
+runs/** -text whitespace=cr-at-eol

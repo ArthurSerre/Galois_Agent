@@ -1,0 +1,368 @@
+{
+  "instructions": "You plan a mathematics investigation. Return ONLY one structured public action.\nAll text intended for students must be in Chinese; expressions use Python arithmetic (** for powers).\nUse ONLY supplied observations. Do not call any built-in tools, commands, browsing or file access.\nThe host executes one tool and sends the actual result back to you. Do not invent results.\nsummary: concise public justification and test objective (<=100 Chinese characters), NOT private chain of thought.\nbranch: stable short ASCII identifier; parent: existing branch or 'root' when creating a branch.\nChoose branches adaptively, revise after counterexamples, and cite earlier evidence event numbers.\nKeep claims scoped: finite tests are not infinite proofs; natural-language proofs remain drafts.\ntool='finish' with arguments_json='{}' ends the investigation; claim must summarize achievements,\nunresolved questions and any short, checkable mathematical proof, without claiming general unsolved problems solved.\nUse at least 7 meaningful tool steps before finishing unless the budget is smaller or the question is simple.\nAim to test a tempting overgeneralization, use its actual counterexample to repair the domain,\nthen explore a substantially different route if useful. You can stop with an honest partial result.\nNo generated code is executed. Available tools are the catalog below.\n",
+  "context": {
+    "problem": "期末研究：在 Q 上构造全部五类四次不可约多项式的传递 Galois 群 C4,V4,D4,A4,S4。V4 在工具返回中记作 V。本题为已知子问题的构造与计算复现，不声称解决一般 Galois 反问题。\n请至少运行9次工具，最多12轮内总结。先检查外部候选命题“不可约四次多项式判别式非平方就必为S4”：用 x**4-2 和 x**4-x-1 对照，解释反例。再检验 x**4-10*x**2+1 和 x**4-4*x**2+2，说明预解式只能把某些情况缩小为C4/D4，不能盲目唯一判断。\n请实际调用 quartic_search 寻找 A4：先搜索 a=[0,0],b=[-3,3],c=[-3,3],budget=49；若无见证，扩大到 a=[0,0],b=[-10,10],c=[-15,15],budget=651。搜索不到不能推断不存在。请核验搜索返回的见证，用实际预解式与判别式支撑A4判断。C4还可检验第五分圆多项式 [1,1,1,1,1]，用分圆域理论解释其群为C4。\n最后特化 x**4-t（含t=1,2,4,9,16）审查正整数参数范围，给出正素数p时分裂域群为D4的证明草稿（Eisenstein、实根域与i、次数8）。使用 identity 核验 (x**2-5)**2-24 与 x**4-10*x**2+1 相等，解释根为 ±sqrt(2)±sqrt(3) 得到V4。总结五个群的实现表、已有计算、一般证明依赖、群分类覆盖范围、失败与修正，区分程序证据与人工证明草稿。不要把输入提供的例子伪称自主发现；A4搜索是受约束的实际搜索。\n",
+    "tools": {
+      "quartic_certificate": "{coefficients:[1,a,b,c,d]}. Quartic group, discriminant, cubic resolvent and its QQ factorization; independent criterion leaves C4/D4 ambiguous.",
+      "quartic_search": "{target:'C4'|'V'|'D4'|'A4'|'S4', a:[min,max], b:[min,max], c:[min,max], budget:1..2000}. Search x**4+a*x**2+b*x+c in integer boxes within -20..20, stopping at first witness. A4 uses square discriminant prefilter. V means V4.",
+      "polynomial": "{coefficients:[integers highest degree first], primes?:[small primes]}. Exact QQ factorization, discriminant, Galois group (irreducible degree 2..6), good-prime cycle evidence.",
+      "specialize": "{expression:polynomial in x,t, values:[integers]}. Analyze <=25 specializations, degree <=6.",
+      "identity": "{lhs:expression, rhs:expression}. Exact rational-function identity in x,n,t,a,b (no functions).",
+      "finite_check": "{lhs:expression in n, rhs:expression in n, relation:'eq'|'ge'|'gt', start:integer, stop:integer}. Bounded integer experiment; returns first counterexample, never an infinite proof.",
+      "sum_induction": "{term:expression in n, formula:expression in n, start:integer}. Check base case and F(n)-F(n-1)=term(n); rational expressions only, excludes poles on the integer domain.",
+      "matrix": "{rows:[[rational strings]], rhs?:[rational strings]}. Exact rank, determinant, nullspace, optional linear system.",
+      "square_classes": "{radicands:[positive integers]}. GF(2) prime-valuation rank, multiquadratic extension degree and group by the square-class theorem."
+    },
+    "branches": {
+      "root": "",
+      "disc": "root",
+      "biquad": "disc",
+      "a4": "root"
+    },
+    "step": 6,
+    "remaining_steps": 7,
+    "earlier_events": [
+      {
+        "id": 1,
+        "title": "检验非平方判别式判据",
+        "claim": "待检验命题为不可约四次多项式的判别式非平方就必有群 S4。",
+        "review": "computed_evidence"
+      }
+    ],
+    "recent_events": [
+      {
+        "id": 2,
+        "previous": "c19792d0c7d363314e95b56a9a9b29698054e70861552ffc2c891b4dc8c6ee63",
+        "kind": "iteration",
+        "step": 2,
+        "action": {
+          "branch": "disc",
+          "parent": "root",
+          "title": "对照检验 S4 实例",
+          "summary": "已有 D4 反例。计算 x**4-x-1 的判别式及预解式，检验加入预解式不可约条件能否区分两例。",
+          "tool": "quartic_certificate",
+          "arguments_json": "{\"coefficients\":[1,0,0,-1,-1]}",
+          "claim": "x**4-2 在 Q 上不可约，判别式为 -2048，群为 D4，已否定非平方判别式必推出 S4 的命题。其预解式 y*(y**2+8) 仅将候选缩小到 C4 和 D4。",
+          "evidence": [
+            1
+          ],
+          "next_step": "比较两例的预解式分解，再检验题给的两个双二次多项式。"
+        },
+        "arguments": {
+          "coefficients": [
+            1,
+            0,
+            0,
+            -1,
+            -1
+          ]
+        },
+        "observation": {
+          "ok": true,
+          "data": {
+            "polynomial": "x**4 - x - 1",
+            "degree": 4,
+            "irreducible": true,
+            "factorization": "x**4 - x - 1",
+            "discriminant": "-283",
+            "discriminant_square_in_Q": false,
+            "group": "S4",
+            "order": 24,
+            "cycle_evidence": [
+              {
+                "prime": 2,
+                "status": "good prime",
+                "cycle_type": [
+                  4
+                ]
+              },
+              {
+                "prime": 3,
+                "status": "good prime",
+                "cycle_type": [
+                  4
+                ]
+              },
+              {
+                "prime": 5,
+                "status": "good prime",
+                "cycle_type": [
+                  4
+                ]
+              },
+              {
+                "prime": 7,
+                "status": "good prime",
+                "cycle_type": [
+                  1,
+                  3
+                ]
+              },
+              {
+                "prime": 11,
+                "status": "good prime",
+                "cycle_type": [
+                  1,
+                  3
+                ]
+              }
+            ],
+            "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+            "resolvent": "y**3 + 4*y - 1",
+            "resolvent_factorization": "y**3 + 4*y - 1",
+            "resolvent_factor_degrees": [
+              3
+            ],
+            "resolvent_candidates": [
+              "S4"
+            ],
+            "resolvent_discriminant_matches": true,
+            "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+          },
+          "elapsed_seconds": 3.5
+        },
+        "review": "computed_evidence",
+        "hash": "c094bc4c7f22a452480e93ac4a66f7d4ab8cae37db62d0a52e1c0c1d7c2443d9"
+      },
+      {
+        "id": 3,
+        "previous": "c094bc4c7f22a452480e93ac4a66f7d4ab8cae37db62d0a52e1c0c1d7c2443d9",
+        "kind": "iteration",
+        "step": 3,
+        "action": {
+          "branch": "biquad",
+          "parent": "disc",
+          "title": "检验双二次多项式的 V4 候选",
+          "summary": "两例表明非平方判别式不足以确定 S4。转向题给双二次多项式，检验预解式完全分裂与 V4 的联系。",
+          "tool": "quartic_certificate",
+          "arguments_json": "{\"coefficients\":[1,0,-10,0,1]}",
+          "claim": "事件1和2中两个不可约四次多项式的判别式均非平方，群却分别为 D4 和 S4。依据经典预解式判据，在不可约四次多项式范围内，加入三次预解式不可约这一条件后，非平方判别式可推出 S4。",
+          "evidence": [
+            1,
+            2
+          ],
+          "next_step": "检验 x**4-4*x**2+2，并与事件1比较预解式分解类型及实际群，审查 C4 与 D4 的判别局限。"
+        },
+        "arguments": {
+          "coefficients": [
+            1,
+            0,
+            -10,
+            0,
+            1
+          ]
+        },
+        "observation": {
+          "ok": true,
+          "data": {
+            "polynomial": "x**4 - 10*x**2 + 1",
+            "degree": 4,
+            "irreducible": true,
+            "factorization": "x**4 - 10*x**2 + 1",
+            "discriminant": "147456",
+            "discriminant_square_in_Q": true,
+            "group": "V",
+            "order": 4,
+            "cycle_evidence": [
+              {
+                "prime": 2,
+                "status": "bad prime, skipped"
+              },
+              {
+                "prime": 3,
+                "status": "bad prime, skipped"
+              },
+              {
+                "prime": 5,
+                "status": "good prime",
+                "cycle_type": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "prime": 7,
+                "status": "good prime",
+                "cycle_type": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "prime": 11,
+                "status": "good prime",
+                "cycle_type": [
+                  2,
+                  2
+                ]
+              }
+            ],
+            "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+            "resolvent": "y**3 + 10*y**2 - 4*y - 40",
+            "resolvent_factorization": "(y - 2)*(y + 2)*(y + 10)",
+            "resolvent_factor_degrees": [
+              1,
+              1,
+              1
+            ],
+            "resolvent_candidates": [
+              "V"
+            ],
+            "resolvent_discriminant_matches": true,
+            "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+          },
+          "elapsed_seconds": 1.687
+        },
+        "review": "computed_evidence",
+        "hash": "463e076706d58c69364736f5939f0e674220add5c52d713434b59a282559810d"
+      },
+      {
+        "id": 4,
+        "previous": "463e076706d58c69364736f5939f0e674220add5c52d713434b59a282559810d",
+        "kind": "iteration",
+        "step": 4,
+        "action": {
+          "branch": "biquad",
+          "parent": "disc",
+          "title": "检验预解式区分 C4 与 D4 的局限",
+          "summary": "计算题给 x**4-4*x**2+2 的证书，与事件1比较，检验相同预解式分解类型能否对应不同群。",
+          "tool": "quartic_certificate",
+          "arguments_json": "{\"coefficients\":[1,0,-4,0,2]}",
+          "claim": "事件3确认 x**4-10*x**2+1 不可约，判别式为 147456=384**2，预解式完全分裂，群为 V4。事件1的预解式分解次数为 [1,2]，其独立判据仍保留 C4 和 D4 两种可能。",
+          "evidence": [
+            1,
+            3
+          ],
+          "next_step": "比较实际群与预解式候选，再按指定小范围调用 quartic_search 搜索 A4。"
+        },
+        "arguments": {
+          "coefficients": [
+            1,
+            0,
+            -4,
+            0,
+            2
+          ]
+        },
+        "observation": {
+          "ok": true,
+          "data": {
+            "polynomial": "x**4 - 4*x**2 + 2",
+            "degree": 4,
+            "irreducible": true,
+            "factorization": "x**4 - 4*x**2 + 2",
+            "discriminant": "2048",
+            "discriminant_square_in_Q": false,
+            "group": "C4",
+            "order": 4,
+            "cycle_evidence": [
+              {
+                "prime": 2,
+                "status": "bad prime, skipped"
+              },
+              {
+                "prime": 3,
+                "status": "good prime",
+                "cycle_type": [
+                  4
+                ]
+              },
+              {
+                "prime": 5,
+                "status": "good prime",
+                "cycle_type": [
+                  4
+                ]
+              },
+              {
+                "prime": 7,
+                "status": "good prime",
+                "cycle_type": [
+                  2,
+                  2
+                ]
+              },
+              {
+                "prime": 11,
+                "status": "good prime",
+                "cycle_type": [
+                  4
+                ]
+              }
+            ],
+            "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+            "resolvent": "y**3 + 4*y**2 - 8*y - 32",
+            "resolvent_factorization": "(y + 4)*(y**2 - 8)",
+            "resolvent_factor_degrees": [
+              1,
+              2
+            ],
+            "resolvent_candidates": [
+              "C4",
+              "D4"
+            ],
+            "resolvent_discriminant_matches": true,
+            "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+          },
+          "elapsed_seconds": 2.766
+        },
+        "review": "computed_evidence",
+        "hash": "f1645bf804f25d23dbf45543575a57bf712a2df07200af54730420c0784e304b"
+      },
+      {
+        "id": 5,
+        "previous": "f1645bf804f25d23dbf45543575a57bf712a2df07200af54730420c0784e304b",
+        "kind": "iteration",
+        "step": 5,
+        "action": {
+          "branch": "a4",
+          "parent": "root",
+          "title": "在指定小范围内搜索 A4",
+          "summary": "已有四类群的计算实例。先搜索指定的49组系数，寻找判别式为平方且预解式不可约的 A4 见证。",
+          "tool": "quartic_search",
+          "arguments_json": "{\"target\":\"A4\",\"a\":[0,0],\"b\":[-3,3],\"c\":[-3,3],\"budget\":49}",
+          "claim": "事件1和4的预解式分解次数均为 [1,2]，判别式均非平方，实际群却分别为 D4 和 C4。因此这两项信息不足以区分 C4 与 D4。事件2和3另已确认 S4 与 V4 的实例。",
+          "evidence": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "next_step": "若小范围未找到见证，按题意扩大搜索范围。若找到见证，调用 quartic_certificate 核验不可约性、判别式和预解式。"
+        },
+        "arguments": {
+          "target": "A4",
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            -3,
+            3
+          ],
+          "c": [
+            -3,
+            3
+          ],
+          "budget": 49
+        },
+        "observation": {
+          "ok": true,
+          "data": {
+            "found": false,
+            "examined": 49,
+            "irreducible": 31,
+            "histogram": {
+              "V": 1
+            },
+            "stop": "range_exhausted",
+            "scope": "this coefficient box only"
+          },
+          "elapsed_seconds": 4.281
+        },
+        "review": "computed_evidence",
+        "hash": "485a24f92cd89d170b8bcf198f49eda87892aa451ed3ce2c945e69c4f18c167a"
+      }
+    ]
+  }
+}

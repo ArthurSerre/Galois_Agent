@@ -1,0 +1,1 @@
+{"branch":"family","parent":"root","title":"独立核查平方参数n=9","summary":"n=4可约，但扫描显示n=9不可约。独立核查后者，检验“平方参数必可约”的推断。","tool":"quartic_independent","arguments_json":"{\"coefficients\":[1,0,-18,0,9]}","claim":"事件4、5确认n=4可约，而事件4显示n=9不可约且群为V4。因此平方性不足以单独判定可约性，待独立工具复核。","evidence":[4,5],"next_step":"核验一般判别式恒等式，再对非平方参数分析二次因子及C4与D4的平方性准则。"}

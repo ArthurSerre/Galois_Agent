@@ -1,0 +1,1 @@
+{"branch":"quartic","parent":"root","title":"独立检验第二个四次式","summary":"首例在判别式二次扩域上仍不可约，判为D4。检验第二例能否通过扩域分解识别C4。","tool":"quartic_independent","arguments_json":"{\"coefficients\":[1,0,-4,0,2]}","claim":"事件1确认x**4-2的预解式因子次数为[1,2]，扩域后因子次数为[4]。待比较x**4-4*x**2+2的独立分类结果。","evidence":[1],"next_step":"检验非双二次式x**4+5*x+5，考察独立准则的适用范围。"}

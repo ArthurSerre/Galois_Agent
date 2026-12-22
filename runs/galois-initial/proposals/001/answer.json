@@ -1,0 +1,1 @@
+{"branch":"cubic","parent":"root","title":"先检验 x**3-2","summary":"先计算不可约性、判别式与分裂域的群，为区分单根域和分裂域建立可核查依据。","tool":"polynomial","arguments_json":"{\"coefficients\":[1,0,0,-2],\"primes\":[5,7,11,13]}","claim":"待检验：x**3-2 的分裂域在 Q 上的 Galois 群为 S3；Q(一个根) 是否为分裂域须另行论证。","evidence":[],"next_step":"检验外部候选猜想，务必包含 t=1 和 t=8。"}

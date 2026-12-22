@@ -1,0 +1,1 @@
+{"branch":"family","parent":"root","title":"核查不可约性反例n=4","summary":"扫描发现n=4可约，已否定普遍不可约候选。检验独立工具能否正确拒绝该输入。","tool":"quartic_independent","arguments_json":"{\"coefficients\":[1,0,-8,0,4]}","claim":"事件4给出x**4-8*x**2+4=(x**2-2*x-2)*(x**2+2*x-2)，故输入提供的“每个n>=2都不可约”候选为假。拟将不可约性研究范围收缩至非平方正整数n>=2。","evidence":[4],"next_step":"独立核查n=9，审查平方参数是否必然导致可约。"}

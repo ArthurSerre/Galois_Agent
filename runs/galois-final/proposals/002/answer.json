@@ -1,0 +1,1 @@
+{"branch":"disc","parent":"root","title":"对照检验 S4 实例","summary":"已有 D4 反例。计算 x**4-x-1 的判别式及预解式，检验加入预解式不可约条件能否区分两例。","tool":"quartic_certificate","arguments_json":"{\"coefficients\":[1,0,0,-1,-1]}","claim":"x**4-2 在 Q 上不可约，判别式为 -2048，群为 D4，已否定非平方判别式必推出 S4 的命题。其预解式 y*(y**2+8) 仅将候选缩小到 C4 和 D4。","evidence":[1],"next_step":"比较两例的预解式分解，再检验题给的两个双二次多项式。"}

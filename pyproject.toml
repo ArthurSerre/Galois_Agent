@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mathbranch"
+version = "0.1.0"
+description = "An evidence-first, branching mathematics exploration workbench"
+requires-python = ">=3.11"
+dependencies = ["sympy==1.14.0", "reportlab>=4.2,<5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pypdf>=5,<7"]
+
+[project.scripts]
+mathbranch = "mathbranch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mathbranch = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

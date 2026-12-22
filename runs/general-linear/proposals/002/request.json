@@ -1,0 +1,84 @@
+{
+  "instructions": "You plan a mathematics investigation. Return ONLY one structured public action.\nAll text intended for students must be in Chinese; expressions use Python arithmetic (** for powers).\nUse ONLY supplied observations. Do not call any built-in tools, commands, browsing or file access.\nThe host executes one tool and sends the actual result back to you. Do not invent results.\nsummary: concise public justification and test objective (<=100 Chinese characters), NOT private chain of thought.\nbranch: stable short ASCII identifier; parent: existing branch or 'root' when creating a branch.\nChoose branches adaptively, revise after counterexamples, and cite earlier evidence event numbers.\nKeep claims scoped: finite tests are not infinite proofs; natural-language proofs remain drafts.\ntool='finish' with arguments_json='{}' ends the investigation; claim must summarize achievements,\nunresolved questions and any short, checkable mathematical proof, without claiming general unsolved problems solved.\nUse at least 7 meaningful tool steps before finishing unless the budget is smaller or the question is simple.\nAim to test a tempting overgeneralization, use its actual counterexample to repair the domain,\nthen explore a substantially different route if useful. You can stop with an honest partial result.\nNo generated code is executed. Available tools are the catalog below.\n",
+  "context": {
+    "problem": "分析矩阵 [[1,2,3],[2,4,6],[1,1,1]] 的核空间及线性方程组 Ax=[1,2,0]。通过秩与增广方程组的实际计算检查解是否唯一，给出参数化解并解释维数。不要调用 Galois 专题工具。\n",
+    "tools": {
+      "polynomial": "{coefficients:[integers highest degree first], primes?:[small primes]}. Exact QQ factorization, discriminant, Galois group (irreducible degree 2..6), good-prime cycle evidence.",
+      "specialize": "{expression:polynomial in x,t, values:[integers]}. Analyze <=25 specializations, degree <=6.",
+      "identity": "{lhs:expression, rhs:expression}. Exact rational-function identity in x,n,t,a,b (no functions).",
+      "finite_check": "{lhs:expression in n, rhs:expression in n, relation:'eq'|'ge'|'gt', start:integer, stop:integer}. Bounded integer experiment; returns first counterexample, never an infinite proof.",
+      "sum_induction": "{term:expression in n, formula:expression in n, start:integer}. Check base case and F(n)-F(n-1)=term(n); rational expressions only, excludes poles on the integer domain.",
+      "matrix": "{rows:[[rational strings]], rhs?:[rational strings]}. Exact rank, determinant, nullspace, optional linear system.",
+      "square_classes": "{radicands:[positive integers]}. GF(2) prime-valuation rank, multiquadratic extension degree and group by the square-class theorem."
+    },
+    "branches": {
+      "root": "",
+      "rank_system": "root"
+    },
+    "step": 2,
+    "remaining_steps": 2,
+    "earlier_events": [],
+    "recent_events": [
+      {
+        "id": 1,
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "kind": "iteration",
+        "step": 1,
+        "action": {
+          "branch": "rank_system",
+          "parent": "root",
+          "title": "计算核空间与增广方程组",
+          "summary": "用精确行化简检查秩、相容性及唯一性，并获取核空间基与参数化解。",
+          "tool": "matrix",
+          "arguments_json": "{\"rows\":[[\"1\",\"2\",\"3\"],[\"2\",\"4\",\"6\"],[\"1\",\"1\",\"1\"]],\"rhs\":[\"1\",\"2\",\"0\"]}",
+          "claim": "待检验：方阵并不保证解唯一；需比较系数矩阵与增广矩阵的秩，并计算自由变量数。",
+          "evidence": [],
+          "next_step": "依据实际计算结果核验参数化解，并解释核空间及解集的维数。"
+        },
+        "arguments": {
+          "rows": [
+            [
+              "1",
+              "2",
+              "3"
+            ],
+            [
+              "2",
+              "4",
+              "6"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ]
+          ],
+          "rhs": [
+            "1",
+            "2",
+            "0"
+          ]
+        },
+        "observation": {
+          "ok": true,
+          "data": {
+            "rank": 2,
+            "determinant": "0",
+            "nullspace": [
+              [
+                "1",
+                "-2",
+                "1"
+              ]
+            ],
+            "scope": "exact rational linear algebra",
+            "solution_set": "{(tau0 - 1, 1 - 2*tau0, tau0)}"
+          },
+          "elapsed_seconds": 1.157
+        },
+        "review": "computed_evidence",
+        "hash": "5692beb7f5cbfd6679ea4d1da8451d7ef1fccd64a977066f066bad20fd1652b4"
+      }
+    ]
+  }
+}

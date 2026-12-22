@@ -1,0 +1,13 @@
+{
+  "status": "planner_failed",
+  "events": 12,
+  "branches": {
+    "root": "",
+    "disc": "root",
+    "biquad": "disc",
+    "a4": "root",
+    "cyclo": "root",
+    "param": "disc"
+  },
+  "meaning": "synthesized means a final narrative was produced, not that the input problem is proved"
+}

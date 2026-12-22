@@ -1,0 +1,9 @@
+{
+  "status": "budget_exhausted",
+  "events": 4,
+  "branches": {
+    "root": "",
+    "cubes": "root"
+  },
+  "meaning": "synthesized means a final narrative was produced, not that the input problem is proved"
+}

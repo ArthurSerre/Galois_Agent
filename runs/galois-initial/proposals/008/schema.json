@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "branch": {
+      "type": "string"
+    },
+    "parent": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "tool": {
+      "type": "string"
+    },
+    "arguments_json": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "next_step": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "branch",
+    "parent",
+    "title",
+    "summary",
+    "tool",
+    "arguments_json",
+    "claim",
+    "evidence",
+    "next_step"
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "instructions": "You plan a mathematics investigation. Return ONLY one structured public action.\nAll text intended for students must be in Chinese; expressions use Python arithmetic (** for powers).\nUse ONLY supplied observations. Do not call any built-in tools, commands, browsing or file access.\nThe host executes one tool and sends the actual result back to you. Do not invent results.\nsummary: concise public justification and test objective (<=100 Chinese characters), NOT private chain of thought.\nbranch: stable short ASCII identifier; parent: existing branch or 'root' when creating a branch.\nChoose branches adaptively, revise after counterexamples, and cite earlier evidence event numbers.\nKeep claims scoped: finite tests are not infinite proofs; natural-language proofs remain drafts.\ntool='finish' with arguments_json='{}' ends the investigation; claim must summarize achievements,\nunresolved questions and any short, checkable mathematical proof, without claiming general unsolved problems solved.\nUse at least 7 meaningful tool steps before finishing unless the budget is smaller or the question is simple.\nAim to test a tempting overgeneralization, use its actual counterexample to repair the domain,\nthen explore a substantially different route if useful. You can stop with an honest partial result.\nNo generated code is executed. Available tools are the catalog below.\n",
+  "context": {
+    "problem": "在 Q 上探索 Galois 反问题。一般问题是：每个有限群是否都能实现为某个 Q 上有限 Galois 扩张的 Galois 群？本次不要求解决一般开放问题。\n\n请用可核查的迭代，先实现一个群，再探索一族群。建议先分析 x**3-2 的分裂域与 S3。将“对任意非零整数 t，x**3-t 的 Galois 群都是 S3”作为一个待反驳的外部候选猜想，务必包含 t=1,8 等参数进行实际检验；不要把这个有意提供的错误猜想伪装成你原创的失误。根据观测修正参数范围，尝试给出 t 为素数时的证明草稿，区分有限实验与 Eisenstein/判别式论证。\n\n随后探索不同群构成的族：用多二次扩张 Q(sqrt(p1),...,sqrt(pr)) 实现 (C2)^r。先计算独立及不独立根式（例如 [2,3,6]），再在素数互异条件下，给出任意 r 的可供人核查的经典证明草稿。讲清群族与多项式参数族不同，也讲清 Q(一个根) 与分裂域不同。至少执行7次有意义的工具计算再总结。结论要列出已计算内容、经典定理的使用、人工证明审查边界和剩余问题，不能声称原创解决 Galois 反问题。\n",
+    "tools": {
+      "polynomial": "{coefficients:[integers highest degree first], primes?:[small primes]}. Exact QQ factorization, discriminant, Galois group (irreducible degree 2..6), good-prime cycle evidence.",
+      "specialize": "{expression:polynomial in x,t, values:[integers]}. Analyze <=25 specializations, degree <=6.",
+      "identity": "{lhs:expression, rhs:expression}. Exact rational-function identity in x,n,t,a,b (no functions).",
+      "finite_check": "{lhs:expression in n, rhs:expression in n, relation:'eq'|'ge'|'gt', start:integer, stop:integer}. Bounded integer experiment; returns first counterexample, never an infinite proof.",
+      "sum_induction": "{term:expression in n, formula:expression in n, start:integer}. Check base case and F(n)-F(n-1)=term(n); rational expressions only, excludes poles on the integer domain.",
+      "matrix": "{rows:[[rational strings]], rhs?:[rational strings]}. Exact rank, determinant, nullspace, optional linear system.",
+      "square_classes": "{radicands:[positive integers]}. GF(2) prime-valuation rank, multiquadratic extension degree and group by the square-class theorem."
+    },
+    "branches": {
+      "root": "",
+      "cubic": "root"
+    },
+    "step": 3,
+    "remaining_steps": 9,
+    "earlier_events": [],
+    "recent_events": [
+      {
+        "id": 1,
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "kind": "iteration",
+        "step": 1,
+        "action": {
+          "branch": "cubic",
+          "parent": "root",
+          "title": "先检验 x**3-2",
+          "summary": "先计算不可约性、判别式与分裂域的群，为区分单根域和分裂域建立可核查依据。",
+          "tool": "polynomial",
+          "arguments_json": "{\"coefficients\":[1,0,0,-2],\"primes\":[5,7,11,13]}",
+          "claim": "待检验：x**3-2 的分裂域在 Q 上的 Galois 群为 S3；Q(一个根) 是否为分裂域须另行论证。",
+          "evidence": [],
+          "next_step": "检验外部候选猜想，务必包含 t=1 和 t=8。"
+        },
+        "arguments": {
+          "coefficients": [
+            1,
+            0,
+            0,
+            -2
+          ],
+          "primes": [
+            5,
+            7,
+            11,
+            13
+          ]
+        },
+        "observation": {
+          "ok": true,
+          "data": {
+            "polynomial": "x**3 - 2",
+            "degree": 3,
+            "irreducible": true,
+            "factorization": "x**3 - 2",
+            "discriminant": "-108",
+            "discriminant_square_in_Q": false,
+            "group": "S3",
+            "order": 6,
+            "cycle_evidence": [
+              {
+                "prime": 5,
+                "status": "good prime",
+                "cycle_type": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "prime": 7,
+                "status": "good prime",
+                "cycle_type": [
+                  3
+                ]
+              },
+              {
+                "prime": 11,
+                "status": "good prime",
+                "cycle_type": [
+                  1,
+                  2
+                ]
+              },
+              {
+                "prime": 13,
+                "status": "good prime",
+                "cycle_type": [
+                  3
+                ]
+              }
+            ],
+            "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+            "independent_cubic_criterion": "S3"
+          },
+          "elapsed_seconds": 1.313
+        },
+        "review": "computed_evidence",
+        "hash": "4a373c3db36953a19441542723cf7648710a9bac3e3f0024733259cd3513ecfb"
+      },
+      {
+        "id": 2,
+        "previous": "4a373c3db36953a19441542723cf7648710a9bac3e3f0024733259cd3513ecfb",
+        "kind": "iteration",
+        "step": 2,
+        "action": {
+          "branch": "cubic",
+          "parent": "root",
+          "title": "检验外部候选猜想的立方数参数",
+          "summary": "实际检验含 t=1、8 的参数，寻找外部全称猜想的反例，并比较非立方参数。",
+          "tool": "specialize",
+          "arguments_json": "{\"expression\":\"x**3-t\",\"values\":[1,8,-1,-8,2,3,4,9]}",
+          "claim": "事件1仅确认 x**3-2 的分裂域群为 S3，不能推广到所有非零整数 t。本步检验题目提供的外部候选猜想，尚不预断计算结果。",
+          "evidence": [
+            1
+          ],
+          "next_step": "依据实际分解与群的结果修正参数范围，再检验素数参数并起草经典证明。"
+        },
+        "arguments": {
+          "expression": "x**3-t",
+          "values": [
+            1,
+            8,
+            -1,
+            -8,
+            2,
+            3,
+            4,
+            9
+          ]
+        },
+        "observation": {
+          "ok": true,
+          "data": {
+            "rows": [
+              {
+                "t": 1,
+                "polynomial": "x**3 - 1",
+                "degree": 3,
+                "irreducible": false,
+                "factorization": "(x - 1)*(x**2 + x + 1)",
+                "discriminant": "-27",
+                "discriminant_square_in_Q": false,
+                "group": null,
+                "order": null,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+              },
+              {
+                "t": 8,
+                "polynomial": "x**3 - 8",
+                "degree": 3,
+                "irreducible": false,
+                "factorization": "(x - 2)*(x**2 + 2*x + 4)",
+                "discriminant": "-1728",
+                "discriminant_square_in_Q": false,
+                "group": null,
+                "order": null,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+              },
+              {
+                "t": -1,
+                "polynomial": "x**3 + 1",
+                "degree": 3,
+                "irreducible": false,
+                "factorization": "(x + 1)*(x**2 - x + 1)",
+                "discriminant": "-27",
+                "discriminant_square_in_Q": false,
+                "group": null,
+                "order": null,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+              },
+              {
+                "t": -8,
+                "polynomial": "x**3 + 8",
+                "degree": 3,
+                "irreducible": false,
+                "factorization": "(x + 2)*(x**2 - 2*x + 4)",
+                "discriminant": "-1728",
+                "discriminant_square_in_Q": false,
+                "group": null,
+                "order": null,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+              },
+              {
+                "t": 2,
+                "polynomial": "x**3 - 2",
+                "degree": 3,
+                "irreducible": true,
+                "factorization": "x**3 - 2",
+                "discriminant": "-108",
+                "discriminant_square_in_Q": false,
+                "group": "S3",
+                "order": 6,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+                "independent_cubic_criterion": "S3"
+              },
+              {
+                "t": 3,
+                "polynomial": "x**3 - 3",
+                "degree": 3,
+                "irreducible": true,
+                "factorization": "x**3 - 3",
+                "discriminant": "-243",
+                "discriminant_square_in_Q": false,
+                "group": "S3",
+                "order": 6,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+                "independent_cubic_criterion": "S3"
+              },
+              {
+                "t": 4,
+                "polynomial": "x**3 - 4",
+                "degree": 3,
+                "irreducible": true,
+                "factorization": "x**3 - 4",
+                "discriminant": "-432",
+                "discriminant_square_in_Q": false,
+                "group": "S3",
+                "order": 6,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+                "independent_cubic_criterion": "S3"
+              },
+              {
+                "t": 9,
+                "polynomial": "x**3 - 9",
+                "degree": 3,
+                "irreducible": true,
+                "factorization": "x**3 - 9",
+                "discriminant": "-2187",
+                "discriminant_square_in_Q": false,
+                "group": "S3",
+                "order": 6,
+                "cycle_evidence": [],
+                "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+                "independent_cubic_criterion": "S3"
+              }
+            ],
+            "scope": "finite specializations only; no theorem about all parameters"
+          },
+          "elapsed_seconds": 1.391
+        },
+        "review": "computed_evidence",
+        "hash": "6684448618c8058392e91a1fe1a411115533a5213f5a19f3b0d63c8045190264"
+      }
+    ]
+  }
+}

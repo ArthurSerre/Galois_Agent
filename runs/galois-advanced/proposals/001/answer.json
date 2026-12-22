@@ -1,0 +1,1 @@
+{"branch":"quartic","parent":"root","title":"独立检验第一个四次式","summary":"从输入给出的样例出发，检验判别式二次扩域上的分解能否区分C4与D4。","tool":"quartic_independent","arguments_json":"{\"coefficients\":[1,0,0,0,-2]}","claim":"待检验x**4-2的预解式、判别式及扩域分解。","evidence":[],"next_step":"用同一独立准则检验x**4-4*x**2+2。"}

@@ -1,0 +1,10 @@
+{
+  "status": "synthesized",
+  "events": 8,
+  "branches": {
+    "root": "",
+    "cubic": "root",
+    "multiquadratic": "root"
+  },
+  "meaning": "synthesized means a final narrative was produced, not that the input problem is proved"
+}

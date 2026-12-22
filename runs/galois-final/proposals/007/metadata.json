@@ -1,0 +1,16 @@
+{
+  "mode": "live-codex",
+  "requested_model": null,
+  "provider_requests": "unknown",
+  "cost": "unknown",
+  "accepted": true,
+  "exit_code": 0,
+  "usage": {
+    "input_tokens": 17435,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 213,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 15.469
+}

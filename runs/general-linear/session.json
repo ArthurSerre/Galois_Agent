@@ -1,0 +1,10 @@
+{
+  "problem": "分析矩阵 [[1,2,3],[2,4,6],[1,1,1]] 的核空间及线性方程组 Ax=[1,2,0]。通过秩与增广方程组的实际计算检查解是否唯一，给出参数化解并解释维数。不要调用 Galois 专题工具。\n",
+  "mode": "live-codex",
+  "version": "0.1.0",
+  "started_utc": "2026-10-27T15:38:18.755361+00:00",
+  "max_steps": 3,
+  "tool_timeout_seconds": 15,
+  "source_digest": "185b32c42afb70a25a14666ae098031a6d0d6ddf9d1a98c8818e1279ef151b61",
+  "disclosure": "Public action summaries and tool observations; no private chain of thought. Natural-language proofs are drafts."
+}

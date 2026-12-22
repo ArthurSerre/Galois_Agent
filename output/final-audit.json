@@ -1,0 +1,413 @@
+{
+  "producer": "deterministic host audit; not a model run",
+  "certificates": {
+    "C4": {
+      "polynomial": "x**4 + x**3 + x**2 + x + 1",
+      "degree": 4,
+      "irreducible": true,
+      "factorization": "x**4 + x**3 + x**2 + x + 1",
+      "discriminant": "125",
+      "discriminant_square_in_Q": false,
+      "group": "C4",
+      "order": 4,
+      "cycle_evidence": [
+        {
+          "prime": 2,
+          "status": "good prime",
+          "cycle_type": [
+            4
+          ]
+        },
+        {
+          "prime": 3,
+          "status": "good prime",
+          "cycle_type": [
+            4
+          ]
+        },
+        {
+          "prime": 5,
+          "status": "bad prime, skipped"
+        },
+        {
+          "prime": 7,
+          "status": "good prime",
+          "cycle_type": [
+            4
+          ]
+        },
+        {
+          "prime": 11,
+          "status": "good prime",
+          "cycle_type": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+      "resolvent": "y**3 - y**2 - 3*y + 2",
+      "resolvent_factorization": "(y - 2)*(y**2 + y - 1)",
+      "resolvent_factor_degrees": [
+        1,
+        2
+      ],
+      "resolvent_candidates": [
+        "C4",
+        "D4"
+      ],
+      "resolvent_discriminant_matches": true,
+      "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+    },
+    "V": {
+      "polynomial": "x**4 - 10*x**2 + 1",
+      "degree": 4,
+      "irreducible": true,
+      "factorization": "x**4 - 10*x**2 + 1",
+      "discriminant": "147456",
+      "discriminant_square_in_Q": true,
+      "group": "V",
+      "order": 4,
+      "cycle_evidence": [
+        {
+          "prime": 2,
+          "status": "bad prime, skipped"
+        },
+        {
+          "prime": 3,
+          "status": "bad prime, skipped"
+        },
+        {
+          "prime": 5,
+          "status": "good prime",
+          "cycle_type": [
+            2,
+            2
+          ]
+        },
+        {
+          "prime": 7,
+          "status": "good prime",
+          "cycle_type": [
+            2,
+            2
+          ]
+        },
+        {
+          "prime": 11,
+          "status": "good prime",
+          "cycle_type": [
+            2,
+            2
+          ]
+        }
+      ],
+      "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+      "resolvent": "y**3 + 10*y**2 - 4*y - 40",
+      "resolvent_factorization": "(y - 2)*(y + 2)*(y + 10)",
+      "resolvent_factor_degrees": [
+        1,
+        1,
+        1
+      ],
+      "resolvent_candidates": [
+        "V"
+      ],
+      "resolvent_discriminant_matches": true,
+      "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+    },
+    "D4": {
+      "polynomial": "x**4 - 2",
+      "degree": 4,
+      "irreducible": true,
+      "factorization": "x**4 - 2",
+      "discriminant": "-2048",
+      "discriminant_square_in_Q": false,
+      "group": "D4",
+      "order": 8,
+      "cycle_evidence": [
+        {
+          "prime": 2,
+          "status": "bad prime, skipped"
+        },
+        {
+          "prime": 3,
+          "status": "good prime",
+          "cycle_type": [
+            2,
+            2
+          ]
+        },
+        {
+          "prime": 5,
+          "status": "good prime",
+          "cycle_type": [
+            4
+          ]
+        },
+        {
+          "prime": 7,
+          "status": "good prime",
+          "cycle_type": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "prime": 11,
+          "status": "good prime",
+          "cycle_type": [
+            2,
+            2
+          ]
+        }
+      ],
+      "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+      "resolvent": "y**3 + 8*y",
+      "resolvent_factorization": "y*(y**2 + 8)",
+      "resolvent_factor_degrees": [
+        1,
+        2
+      ],
+      "resolvent_candidates": [
+        "C4",
+        "D4"
+      ],
+      "resolvent_discriminant_matches": true,
+      "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+    },
+    "A4": {
+      "polynomial": "x**4 + 8*x + 12",
+      "degree": 4,
+      "irreducible": true,
+      "factorization": "x**4 + 8*x + 12",
+      "discriminant": "331776",
+      "discriminant_square_in_Q": true,
+      "group": "A4",
+      "order": 12,
+      "cycle_evidence": [
+        {
+          "prime": 2,
+          "status": "bad prime, skipped"
+        },
+        {
+          "prime": 3,
+          "status": "bad prime, skipped"
+        },
+        {
+          "prime": 5,
+          "status": "good prime",
+          "cycle_type": [
+            1,
+            3
+          ]
+        },
+        {
+          "prime": 7,
+          "status": "good prime",
+          "cycle_type": [
+            1,
+            3
+          ]
+        },
+        {
+          "prime": 11,
+          "status": "good prime",
+          "cycle_type": [
+            1,
+            3
+          ]
+        }
+      ],
+      "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+      "resolvent": "y**3 - 48*y - 64",
+      "resolvent_factorization": "y**3 - 48*y - 64",
+      "resolvent_factor_degrees": [
+        3
+      ],
+      "resolvent_candidates": [
+        "A4"
+      ],
+      "resolvent_discriminant_matches": true,
+      "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+    },
+    "S4": {
+      "polynomial": "x**4 - x - 1",
+      "degree": 4,
+      "irreducible": true,
+      "factorization": "x**4 - x - 1",
+      "discriminant": "-283",
+      "discriminant_square_in_Q": false,
+      "group": "S4",
+      "order": 24,
+      "cycle_evidence": [
+        {
+          "prime": 2,
+          "status": "good prime",
+          "cycle_type": [
+            4
+          ]
+        },
+        {
+          "prime": 3,
+          "status": "good prime",
+          "cycle_type": [
+            4
+          ]
+        },
+        {
+          "prime": 5,
+          "status": "good prime",
+          "cycle_type": [
+            4
+          ]
+        },
+        {
+          "prime": 7,
+          "status": "good prime",
+          "cycle_type": [
+            1,
+            3
+          ]
+        },
+        {
+          "prime": 11,
+          "status": "good prime",
+          "cycle_type": [
+            1,
+            3
+          ]
+        }
+      ],
+      "scope": "one polynomial over Q; splitting field, not necessarily Q(root)",
+      "resolvent": "y**3 + 4*y - 1",
+      "resolvent_factorization": "y**3 + 4*y - 1",
+      "resolvent_factor_degrees": [
+        3
+      ],
+      "resolvent_candidates": [
+        "S4"
+      ],
+      "resolvent_discriminant_matches": true,
+      "crosscheck_scope": "Classical resolvent criterion; C4 versus D4 remains ambiguous here. V denotes V4. No formal proof checker."
+    }
+  },
+  "A4_decomposition_identity": {
+    "equal": true,
+    "residual": "0",
+    "scope": "rational-function identity wherever both input expressions are defined"
+  },
+  "prime_D4_samples": {
+    "rows": [
+      {
+        "t": 2,
+        "polynomial": "x**4 - 2",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 2",
+        "discriminant": "-2048",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      },
+      {
+        "t": 3,
+        "polynomial": "x**4 - 3",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 3",
+        "discriminant": "-6912",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      },
+      {
+        "t": 5,
+        "polynomial": "x**4 - 5",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 5",
+        "discriminant": "-32000",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      },
+      {
+        "t": 7,
+        "polynomial": "x**4 - 7",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 7",
+        "discriminant": "-87808",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      },
+      {
+        "t": 11,
+        "polynomial": "x**4 - 11",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 11",
+        "discriminant": "-340736",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      },
+      {
+        "t": 13,
+        "polynomial": "x**4 - 13",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 13",
+        "discriminant": "-562432",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      },
+      {
+        "t": 17,
+        "polynomial": "x**4 - 17",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 17",
+        "discriminant": "-1257728",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      },
+      {
+        "t": 19,
+        "polynomial": "x**4 - 19",
+        "degree": 4,
+        "irreducible": true,
+        "factorization": "x**4 - 19",
+        "discriminant": "-1755904",
+        "discriminant_square_in_Q": false,
+        "group": "D4",
+        "order": 8,
+        "cycle_evidence": [],
+        "scope": "one polynomial over Q; splitting field, not necessarily Q(root)"
+      }
+    ],
+    "scope": "finite specializations only; no theorem about all parameters"
+  },
+  "limitation": "Specific polynomial certificates and finite samples; general proofs remain human-reviewed."
+}
